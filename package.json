@@ -19,7 +19,7 @@
     "dotenv": "^17.2.3",
     "fastify": "^5.6.2",
     "fastify-plugin": "^5.1.0",
-    "mongoose": "^8.19.3",
+    "mongoose": "^9.13.6",
     "uuid": "^13.0.0",
     "zod": "^4.1.12"
   },
@@ -30,7 +30,9 @@
     "typescript": "^5.4.5"
   },
   "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e",
+  "//overrides": "TEMPORARY security pin. `mongodb` — GHSA-qmhq-mh7j-xr7c / CVE-2026-126837 (critical : la validation SRV du driver laisse un enregistrement DNS SRV forgé rediriger le trafic base hors du domaine attendu, exploitable avec une URI `mongodb+srv://`), couvre `>= 3.3.3 < 7.8.0`, corrigé en 7.8.0. Toute la ligne 6.x est vulnérable : mongoose 8.x épingle `mongodb ~6.20.0`, d'où le passage à mongoose 9.13.6 (`~7.9`). mongodb est transitif uniquement (`mongoose > mongodb`), une seule ligne majeure dans l'arbre, donc le pin à plat est sûr. REMOVE once the declared mongoose floor alone guarantees mongodb >= 7.8.0 and the fleet audit is closed. Tracked in Multica DIG-2628.",
   "overrides": {
-    "fast-xml-parser": "^5.7.0"
+    "fast-xml-parser": "^5.7.0",
+    "mongodb": "^7.8.0"
   }
 }

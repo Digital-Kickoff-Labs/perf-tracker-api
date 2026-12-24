@@ -225,7 +225,7 @@ app.post('/gamestats', async (request, reply) => {
       createdAt: stat.createdAt,
       updatedAt: stat.updatedAt
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   );
 
   return reply.code(201).send({ ok: true, _id: statId });
@@ -636,7 +636,7 @@ app.post('/clubs', async (request, reply) => {
       createdAt: club.createdAt,
       updatedAt: club.updatedAt
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   );
 
   return reply.code(201).send({ ok: true, _id: clubId });
@@ -721,7 +721,7 @@ app.patch('/clubs/:id', async (request, reply) => {
     }
   }
 
-  await Club.findByIdAndUpdate(id, updates, { returnDocument: 'after' }).exec();
+  await Club.findByIdAndUpdate(id, updates).exec();
 
   return { ok: true };
 });
@@ -744,7 +744,7 @@ app.post('/club-invites', async (request, reply) => {
       expiresAt: invite.expiresAt,
       createdAt: invite.createdAt
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   );
 
   return reply.code(201).send({ ok: true, _id: inviteId });
@@ -829,7 +829,7 @@ app.post('/clubs/:clubId/join', async (request, reply) => {
     updates.is_coach = isCoach === true || isCoach === 'true';
   }
 
-  await User.findByIdAndUpdate(userId, updates, { returnDocument: 'after' }).exec();
+  await User.findByIdAndUpdate(userId, updates).exec();
 
   return { ok: true, clubId, clubName: club.name };
 });
@@ -890,7 +890,7 @@ app.post('/records', async (request, reply) => {
       createdAt: record.createdAt,
       updatedAt: record.updatedAt
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   );
 
   return reply.code(201).send({ ok: true, _id: recordId });
@@ -930,7 +930,7 @@ app.patch('/records/:id', async (request, reply) => {
     }
   }
 
-  await Record.findByIdAndUpdate(id, updates, { returnDocument: 'after' }).exec();
+  await Record.findByIdAndUpdate(id, updates).exec();
 
   return { ok: true };
 });
@@ -965,7 +965,7 @@ app.post('/users', async (request, reply) => {
       createdAt: user.createdAt,
       updatedAt: user.updatedAt
     },
-    { upsert: true, returnDocument: 'after' }
+    { upsert: true }
   );
 
   return reply.code(201).send({ ok: true, _id: userId });
@@ -994,7 +994,7 @@ app.patch('/users/:id', async (request, reply) => {
     }
   }
 
-  await User.findByIdAndUpdate(id, updates, { returnDocument: 'after' }).exec();
+  await User.findByIdAndUpdate(id, updates).exec();
 
   return { ok: true };
 });
